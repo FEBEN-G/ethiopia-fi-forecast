@@ -1,0 +1,11 @@
+event_id,event_name,indicator_effect,lag_months,magnitude_pp_increase
+EVT_0001,Telebirr Launch,ACC_OWNERSHIP,12,5
+EVT_0001,Telebirr Launch,USG_TELEBIRR_USERS,3,20
+EVT_0002,Safaricom Ethiopia Launch,ACC_4G_COV,12,10
+EVT_0003,M-Pesa Ethiopia Launch,ACC_MM_ACCOUNT,6,3
+EVT_0004,Fayda Digital ID Rollout,ACC_OWNERSHIP,24,7
+EVT_0005,FX Liberalization,AFF_DATA_INCOME,3,-15
+EVT_0007,M-Pesa EthSwitch Integration,USG_P2P_COUNT,3,10
+EVT_0008,EthioPay Launch,USG_P2P_COUNT,6,12
+EVT_0011,NBE Digital Lending Directive,USG_MPESA_ACTIVE,12,15
+EVT_0012,M-Pesa Agent Expansion,USG_CROSSOVER,6,0.2
