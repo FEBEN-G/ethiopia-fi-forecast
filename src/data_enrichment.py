@@ -72,7 +72,7 @@ def enrich_data():
     # New Events
     new_evt_1 = create_row({
         'record_id': 'EVT_0011', 'record_type': 'event', 'category': 'policy',
-        'description': 'NBE Directive on Digital Lending', 'indicator_code': 'EVT_DIGITAL_LEND',
+        'indicator': 'NBE Directive on Digital Lending', 'indicator_code': 'EVT_DIGITAL_LEND',
         'value_text': 'Implemented', 'value_type': 'categorical',
         'observation_date': '45657', 'fiscal_year': '2024.0', 'gender': 'all', 'location': 'national',
         'source_name': 'NBE', 'source_type': 'regulator', 'confidence': 'high',
@@ -82,7 +82,7 @@ def enrich_data():
     
     new_evt_2 = create_row({
         'record_id': 'EVT_0012', 'record_type': 'event', 'category': 'infrastructure',
-        'description': 'M-Pesa 25k Agent Expansion', 'indicator_code': 'EVT_MPESA_AGENTS',
+        'indicator': 'M-Pesa 25k Agent Expansion', 'indicator_code': 'EVT_MPESA_AGENTS',
         'value_text': 'Achieved', 'value_type': 'categorical',
         'observation_date': '45657', 'fiscal_year': '2024.0', 'gender': 'all', 'location': 'national',
         'source_name': 'Safaricom Ethiopia', 'source_type': 'operator', 'confidence': 'high',
