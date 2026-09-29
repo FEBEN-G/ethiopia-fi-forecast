@@ -14,7 +14,7 @@ However, against this backdrop of 65 million+ new accounts, the World Bank’s F
 
 ## P2P: The Tipping Point
 
-While access growth has hit a ceiling, _usage_ is accelerating wildly. For the first time in Ethiopia's history, peer-to-peer (P2P) digital transfers have surpassed ATM cash withdrawals in both count and value across the EthSwitch network. The crossover ratio (Digital P2P / ATM Cash) is a historic milestone, signifying a monumental shift from a cash-dependent ecosystem to a digital-first transacting culture. This Usage metric is forecasted to reach over 50% by 2026 under the base scenario.
+While access growth has hit a ceiling, _usage_ is accelerating wildly. For the first time in Ethiopia's history, peer-to-peer (P2P) digital transfers have surpassed ATM cash withdrawals in both count and value across the EthSwitch network. The crossover ratio (Digital P2P / ATM Cash) is a historic milestone, signifying a monumental shift from a cash-dependent ecosystem to a digital-first transacting culture. Our model projects this Usage metric to reach roughly 48% of adults by 2027 under the base scenario, and to cross 50% only in the optimistic case (52%).
 
 ## The 2025-2027 Forecasts
 
@@ -24,9 +24,13 @@ Our event-augmented models incorporate the lagging effects of major structural e
 2. **NBE Digital Lending Directives** (Driving account stickiness).
 3. **The Fayda Digital ID Rollout** (Lowering KYC barriers).
 
-Under our **Base Scenario**, Account Ownership will reach **51.5% in 2025**, and slowly climb to **56.5% by 2027**. The NFIS-II target of 70% by 2025 is mathematically out of reach under current operational speeds.
+The base trend is a logistic S-curve fitted to the four Findex rounds (2014-2024). It saturates at a ceiling of about **51%**: the share of adults reachable with today's products and infrastructure. Event impacts are layered on top, scaled by a correction factor of 0.32 that we calibrated on the Telebirr launch (predicted +15pp vs. a realised +4.75pp in mobile money accounts).
 
-Only the **Optimistic Scenario** breaks the 60% mark by 2027. This scenario hinges heavily on the successful, widespread adoption of the **Fayda Digital ID**, which acts as the ultimate enabler, side-stepping the commercial limitations that prevent telecoms and banks from building physical branches in rural areas out of profitability concerns.
+Under our **Base Scenario**, Account Ownership reaches **50.6% in 2025** and only **51.3% by 2027**. The NFIS-II target of 70% by 2025 is mathematically out of reach under current operational speeds.
+
+Even the **Optimistic Scenario**, which assumes the **Fayda Digital ID** delivers its full peer-country impact (+5.5pp), reaches only **55.8% by 2027** and does not break the 60% mark. Fayda remains the single largest lever: it acts as the ultimate enabler, side-stepping the commercial limitations that prevent telecoms and banks from building physical branches in rural areas out of profitability concerns. But the forecast makes clear that a digital ID alone does not lift the infrastructure ceiling; it must be paired with affordability and rural connectivity gains.
+
+Full scenario tables and the method are in [`forecast_interpretation.md`](forecast_interpretation.md); every number is reproducible by running `python src/generate_forecasts.py`.
 
 ## Downside Risks
 

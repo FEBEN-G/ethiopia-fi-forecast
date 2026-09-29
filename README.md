@@ -1,96 +1,98 @@
-# 🇪🇹 Ethiopia Financial Inclusion Forecasting System
+# Ethiopia Financial Inclusion Forecasting System
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Active-success.svg" alt="Status">
-  <img src="https://img.shields.io/badge/Python-3.8+-blue.svg" alt="Python Version">
-  <img src="https://img.shields.io/badge/Framework-Streamlit-red.svg" alt="Streamlit">
-  <img src="https://img.shields.io/badge/Theme-Data_Science-purple.svg" alt="Theme">
-</p>
+Scenario forecasts of financial inclusion in Ethiopia for 2025–2027, covering **access** (account ownership) and **usage** (digital payment adoption). The project combines Global Findex, NBE, EthSwitch and operator data with a documented set of national events (Telebirr, Safaricom/M-Pesa, Fayda Digital ID, FX reform, EthioPay) to produce Pessimistic, Base and Optimistic projections, and serves them in a Streamlit dashboard.
 
----
+The central finding is the "Missing Millions" paradox: roughly 65 million mobile-money accounts were opened between 2021 and 2024, yet Findex account ownership rose only 3 percentage points (46% → 49%). Access has hit an infrastructure ceiling while usage among the already-included accelerates.
 
-## 🚀 Overview
-
-The **Ethiopia Financial Inclusion Forecasting System** is a comprehensive, data-driven analytical suite built to map, model, and project the future of digital finance in Ethiopia from 2025 to 2027.
-
-With Ethiopia’s population exceeding 120 million, achieving true financial inclusion is an ambitious goal codified in the **National Financial Inclusion Strategy (NFIS-II)**. This project decodes the impact of recent macroeconomic shifts and policy milestones—from the end of state telecom monopolies to the rollout of the Fayda Digital ID and real-time payment infrastructures.
-
-We move beyond raw numbers to address the _"Missing Millions"_ paradox: why massive mobile money account growth hasn't translated linearly to broader account ownership, and how we can identify the infrastructure ceilings holding back rural penetration.
-
----
-
-## 🔥 Key Features
-
-- 📊 **Exploratory Data Analysis (EDA)**: Dive deep into the structural realities of access and usage metrics, identifying crucial paradoxes such as the "P2P Tipping Point" over ATM cash usage.
-- 🎯 **Event Impact Modeling**: Quantify the lag and elasticity of national events (e.g., Safaricom entry, FX liberalization) on financial behaviors using comparable country mappings.
-- 🔮 **Scenario-Based Forecasting**: Projected trends across **Base**, **Optimistic**, and **Pessimistic** scenarios for 2025-2027.
-- 📉 **Interactive Dashboard**: A dynamic Streamlit interface offering a real-time window into historical metrics, forecasted trajectories, and inclusion targets.
-
----
-
-## 📂 Project Structure
+## Project structure
 
 ```text
-ethiopia-fi-forecast/
+.
+├── dashboard/
+│   ├── app.py                 Streamlit dashboard (Overview, Trends, Forecasts, Targets, Model)
+│   └── theme.py               Monochrome developer UI: CSS, HTML components, Altair styling
 ├── data/
-│   ├── raw/                  # Original datasets and reference codes
-│   └── processed/            # Cleaned, enriched data & forecasting outputs
-├── notebooks/                # Jupyter Notebooks for step-by-step analysis
-│   ├── 02_eda.ipynb              # Deep dive into patterns and paradoxes
-│   ├── 03_impact_modeling.ipynb  # Deriving event matrices
-│   └── 04_forecasting.ipynb      # Trend and scenario modeling
-├── src/                      # Source scripts for ETL and generation
-├── models/                   # Event-indicator mapping matrices
-├── reports/                  # Markdown reports and insights generalizing findings
+│   ├── raw/                   Source workbooks and CSVs, reference codes, schema notes
+│   └── processed/             Enriched dataset, impact links, forecasts.csv
+├── models/
+│   └── impact_matrix.csv      Event → indicator impacts, derived from impact_links.csv
+├── notebooks/
+│   ├── 02_eda.ipynb           Exploratory analysis
+│   ├── 03_impact_modeling.ipynb
+│   └── 04_forecasting.ipynb
+├── reports/
+│   ├── FINAL_REPORT.md        Narrative write-up
 │   ├── eda_summary.md
 │   ├── impact_methodology.md
 │   ├── forecast_interpretation.md
-│   └── FINAL_REPORT.md       # Comprehensive blog-post style narrative
-├── dashboard/
-│   └── app.py                # Streamlit dashboard application
-└── convert.py                # Initial XLSX to CSV parsing and curation script
+│   └── data_enrichment_log.md
+├── src/
+│   ├── fi_models.py           All model logic: dates, impact matrix, S-curve fit, scenarios
+│   ├── data_enrichment.py     Task 1: raw → processed
+│   ├── generate_eda.py        Task 2: notebook 02 + report
+│   ├── generate_impact.py     Task 3: impact matrix + notebook 03 + report
+│   ├── generate_forecasts.py  Task 4: forecasts.csv + notebook 04 + report
+│   ├── nb_utils.py            Notebook writer used by the generators
+│   └── convert.py             .xlsx → .csv utility for raw workbooks
+├── .streamlit/config.toml     Dashboard theme
+└── requirements.txt
 ```
 
----
+## Quick start
 
-## 🛠️ Quick Start
+Requires Python 3.10+. On Windows, install from [python.org](https://www.python.org/downloads/windows/) and tick *Add python.exe to PATH*.
 
-Want to explore the data locally? Fire up the interactive Streamlit dashboard:
+```bash
+git clone https://github.com/FEBEN-G/Ethiopia-Financial-Inclusion-Forecasting-System.git
+cd Ethiopia-Financial-Inclusion-Forecasting-System
+```
 
-1. **Clone the repository:**
+Windows (PowerShell):
 
-   ```bash
-   git clone https://github.com/FEBEN-G/ethiopia-fi-forecast.git
-   cd ethiopia-fi-forecast
-   ```
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-2. **Set up the environment:**
+macOS / Linux:
 
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
-3. **Launch the Dashboard:**
-   ```bash
-   streamlit run dashboard/app.py
-   ```
+Launch the dashboard from the project root:
 
-A browser window will automatically open, providing a 4-page navigable interface detailing structural insights, interactive event timelines, and scenario-based forecasts.
+```bash
+streamlit run dashboard/app.py
+```
 
----
+It opens at `http://localhost:8501`.
 
-## 🧠 Methodology
+## Regenerating outputs
 
-Our forecasting engine employs an **event-augmented approach** applied over baseline time-series log-curves. Traditional predictive models (like standard linear regression) tend to wildly overestimate future growth due to the recent hyper-acquisition of secondary telecom/mobile money accounts.
+Every processed file, notebook and report is produced by the scripts in `src/`. Run them in order from the project root:
 
-By factoring in **diminishing returns** and an **isolation penalty** for the deeply rural unbanked, our models provide a realistic view of how structural enablers (like the Fayda Digital ID) are the true prerequisites for reaching the remaining 50% of the population.
+```bash
+python src/data_enrichment.py
+python src/generate_eda.py
+python src/generate_impact.py
+python src/generate_forecasts.py
+```
 
-For the full breakdown of our methodology and assumptions, check out the [`reports/FINAL_REPORT.md`](reports/FINAL_REPORT.md) and [`reports/impact_methodology.md`](reports/impact_methodology.md).
+Model assumptions (scenario probabilities, usage anchors, pass-through, ceiling search grid) are defined at the top of `src/fi_models.py`. To open the notebooks: `jupyter notebook notebooks/`.
 
----
+## Methodology
 
-<p align="center">
-  <i>Built with data, curiosity, and a vision for an inclusive digital Ethiopia. 🌍</i>
-</p>
+- **Trend.** A logistic S-curve is fitted to the four Findex account-ownership rounds (2014–2024). The fitted ceiling (~51%) is the share of adults reachable with today's products and infrastructure.
+- **Events.** Each impact link in `data/processed/impact_links.csv` carries a magnitude and a lag. The not-yet-realised share of each impact is added on top of the trend, ramping linearly over the lag. Impacts on account ownership are scaled by a correction factor (0.32) calibrated on the Telebirr launch: predicted +15 pp versus a realised +4.75 pp in mobile-money accounts.
+- **Scenarios.** Pessimistic = trend only. Base = 60% realisation with the correction factor. Optimistic = full realisation at peer-country magnitudes.
+- **Usage.** Digital-payment adoption grows from analyst anchors at their compound rate, lifted by usage-pillar impacts with a 50% pass-through. The dataset has no Findex digital-payment observation yet; the anchors are flagged as assumptions throughout.
+
+Details: [`reports/impact_methodology.md`](reports/impact_methodology.md), [`reports/forecast_interpretation.md`](reports/forecast_interpretation.md), [`reports/FINAL_REPORT.md`](reports/FINAL_REPORT.md).
+
+## Author
+
+Feben

@@ -1,9 +1,10 @@
 # Task 2: Exploratory Data Analysis Summary
 
 ### Data Quality Assessment & Limitations
-- **Sparsity**: Findex points are only available every 3 years.
+- **Sparsity**: Findex points are only available every ~3 years (2014, 2017, 2021, 2024).
 - **Divergence**: Massive divergence between supply-side data (65M+ accounts registered) and demand-side survey data (only 49% account ownership).
 - **Attribution**: It is difficult to isolate the exact impact of single policies when multiple major interventions (Safaricom launch, Telebirr scale-up, FX reform) happened within a 2-3 year window.
+- **Dates**: `observation_date` is stored as Excel serial numbers in the raw data; all analysis converts it to real dates via `fi_models.load_data()`.
 
 ### 5 Key Insights
 1. **The 'Missing Millions' Paradox**: Between 2021 and 2024, over 65 million mobile money accounts were opened in Ethiopia, yet the Findex Account Ownership metric only rose 3pp (46% to 49%). This indicates heavy multi-banking and overlap: new digital products were primarily adopted by the already-banked upper and middle class.

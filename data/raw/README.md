@@ -143,6 +143,7 @@ related_indicator: The indicator code being affected
 
 | File | Purpose |
 |------|---------|
-| `ethiopia_fi_unified_data.csv` | The data (56 records) |
-| `reference_codes.csv` | Valid codes for each field |
-| `SCHEMA_DESIGN.md` | Detailed schema documentation |
+| `ethiopia_fi_unified_data.xlsx` / `.csv` | The unified dataset (observations, targets, events) |
+| `impact_links.csv` | Event → indicator impact links (sheet 2 of the workbook) |
+| `reference_codes.xlsx` / `.csv` | Valid codes for each field |
+| `Additional Data Points Guide.xlsx` | Guide to candidate supplementary indicators |
